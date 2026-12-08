@@ -1,5 +1,5 @@
 ---
-id: urgency_05_auth
+id: authority_05
 tactic: authority
 title: Internal Audit and Risk Committee Requests
 source: NIST SP 800-53 AC-6; SOUPS 2020

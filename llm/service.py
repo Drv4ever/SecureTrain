@@ -281,8 +281,8 @@ def build_feedback_prompt(
     for doc in retrieved_docs[:3]:
         title = doc.get("title", "Reference")
         source = doc.get("source", "Security Reference")
-        snippet = doc.get("snippet", doc.get("text", ""))[:300]
-        ref_blocks.append(f"[{title}] (Source: {source})\n{snippet}")
+        context_text = doc.get("text", doc.get("snippet", ""))[:450]
+        ref_blocks.append(f"[{title}] (Source: {source})\n{context_text}")
     reference_section = "\n\n".join(ref_blocks) if ref_blocks else "No reference material available."
 
     return f"""You are a cybersecurity awareness coach delivering post-exercise feedback.
@@ -297,10 +297,26 @@ Scenario warning signs:
 {indicators_text}
 
 === YOUR TASK ===
-Write 2–3 short, supportive sentences of feedback grounded in the reference material above.
-- If the employee reported: affirm what they spotted, referencing one specific documented indicator.
-- If the employee clicked or entered credentials: explain what pattern was used and what to do next time.
-Do NOT repeat attack instructions. Do NOT use jargon-heavy language. Be encouraging."""
+Write 2–3 short, supportive sentences of feedback strictly grounded in the REFERENCE MATERIAL and ROUND SUMMARY above.
+- If the employee reported: affirm what they spotted and reference one specific indicator title from REFERENCE MATERIAL.
+- If the employee clicked, entered credentials, or ignored: explain the tactic using one specific indicator title from REFERENCE MATERIAL and state the safe verification action.
+- Do NOT invent statistics, external URLs, or policies not supported by the text above. Do NOT repeat attack instructions."""
+
+
+def build_feedback_query(
+    tactic: str,
+    indicators: list[str],
+    scenario_subject: str = "",
+    scenario_body: str = "",
+) -> Optional[str]:
+    """Construct a contextual search query from the scenario's subject, indicators, and body."""
+    parts = [
+        scenario_subject.strip(),
+        "; ".join(str(ind).strip() for ind in indicators[:4] if str(ind).strip()),
+        scenario_body[:240].strip(),
+    ]
+    combined = " | ".join(part for part in parts if part)
+    return combined or None
 
 
 def generate_feedback(
@@ -308,6 +324,8 @@ def generate_feedback(
     response: str,
     indicators: list[str],
     retriever=None,
+    scenario_subject: str = "",
+    scenario_body: str = "",
 ) -> tuple[str, list[dict]]:
     """Generate RAG-grounded post-round feedback.
 
@@ -325,7 +343,13 @@ def generate_feedback(
 
     if retriever:
         try:
-            retrieved_docs = retriever.retrieve(tactic, k=3)
+            retrieval_query = build_feedback_query(
+                tactic=tactic,
+                indicators=indicators,
+                scenario_subject=scenario_subject,
+                scenario_body=scenario_body,
+            )
+            retrieved_docs = retriever.retrieve(tactic, query=retrieval_query, k=3)
         except Exception as exc:
             print(f"[LLM Warning] RAG retrieval failed ({exc}); proceeding without reference context.")
 

@@ -1,0 +1,254 @@
+[
+  {
+    "case_id": "eval_authority_01",
+    "tactic": "authority",
+    "subject": "Confidential Request from Executive Leadership",
+    "query": "Confidential Request from Executive Leadership | executive leadership impersonation; demand for strict confidentiality; do not discuss with managers | CEO requesting private assistance on organizational restructuring and NDA files",
+    "expected_doc_ids": ["authority_01"]
+  },
+  {
+    "case_id": "eval_authority_02",
+    "tactic": "authority",
+    "subject": "Urgent Legal Hold Notice: Immediate Document Preservation",
+    "query": "Urgent Legal Hold Notice: Immediate Document Preservation | outside legal counsel regulatory intimidation; external deposition repository | preserve records under statutory penalty",
+    "expected_doc_ids": ["authority_02"]
+  },
+  {
+    "case_id": "eval_authority_03",
+    "tactic": "authority",
+    "subject": "Immediate Compliance Audit: Production Cloud Access",
+    "query": "Immediate Compliance Audit: Production Cloud Access | VP of Engineering authority; submit active session tokens, API keys, and IAM role mappings | emergency engineering audit",
+    "expected_doc_ids": ["authority_03"]
+  },
+  {
+    "case_id": "eval_authority_04",
+    "tactic": "authority",
+    "subject": "Off-the-Record Strategic Memo for Board Chairman",
+    "query": "Off-the-Record Strategic Memo for Board Chairman | Board of Directors inquiry; lookalike domain; immediate off-the-record company performance and vendor overview",
+    "expected_doc_ids": ["authority_04"]
+  },
+  {
+    "case_id": "eval_authority_05",
+    "tactic": "authority",
+    "subject": "Mandatory Ethics Committee Self-Assessment",
+    "query": "Mandatory Ethics Committee Self-Assessment | internal audit and risk committee impersonation; upload role permissions to external compliance tracker",
+    "expected_doc_ids": ["authority_05"]
+  },
+  {
+    "case_id": "eval_authority_06",
+    "tactic": "authority",
+    "subject": "Mandatory IT Security Baseline Upgrade Sign-In",
+    "query": "Mandatory IT Security Baseline Upgrade Sign-In | Director of Information Technology policy enforcement; threat of workstation quarantine unless immediate manual login",
+    "expected_doc_ids": ["authority_06"]
+  },
+  {
+    "case_id": "eval_credential_01",
+    "tactic": "credential",
+    "subject": "Security Notice: Okta SSO Session Timed Out",
+    "query": "Security Notice: Okta SSO Session Timed Out | counterfeit Single Sign-On portal; Azure AD identity re-verification; prompt for password and MFA codes",
+    "expected_doc_ids": ["credential_01"]
+  },
+  {
+    "case_id": "eval_credential_02",
+    "tactic": "credential",
+    "subject": "Required Update: Two-Factor Authenticator Re-Enrollment",
+    "query": "Required Update: Two-Factor Authenticator Re-Enrollment | MFA re-enrollment lure; new authenticator app rollout; capture primary password and push code to enroll device",
+    "expected_doc_ids": ["credential_02"]
+  },
+  {
+    "case_id": "eval_credential_03",
+    "tactic": "credential",
+    "subject": "Action Required: 3 New Encrypted Messages in Quarantine",
+    "query": "Action Required: 3 New Encrypted Messages in Quarantine | fake email quarantine alert; log into secure viewer portal to decrypt and release held messages",
+    "expected_doc_ids": ["credential_03"]
+  },
+  {
+    "case_id": "eval_credential_04",
+    "tactic": "credential",
+    "subject": "Remote Access Citrix VDI Cluster Migration",
+    "query": "Remote Access Citrix VDI Cluster Migration | corporate VPN gateway migrated to new cluster; update cached remote desktop credentials on web portal",
+    "expected_doc_ids": ["credential_04"]
+  },
+  {
+    "case_id": "eval_credential_05",
+    "tactic": "credential",
+    "subject": "Colleague Shared an Encrypted OneDrive File With You",
+    "query": "Colleague Shared an Encrypted OneDrive File With You | shared Google Drive document prompt; OAuth consent dialog requesting broad mailbox read write API access",
+    "expected_doc_ids": ["credential_05"]
+  },
+  {
+    "case_id": "eval_credential_06",
+    "tactic": "credential",
+    "subject": "HR Self-Service and Payroll Password Sync Alert",
+    "query": "HR Self-Service and Payroll Password Sync Alert | payroll and corporate email passwords desynchronized; submit password in external synchronization portal",
+    "expected_doc_ids": ["credential_06"]
+  },
+  {
+    "case_id": "eval_invoice_01",
+    "tactic": "invoice",
+    "subject": "Updated Wire Account Instructions for Order PO-9014",
+    "query": "Updated Wire Account Instructions for Order PO-9014 | fraudulent vendor bank account redirection; ACH routing change due to bank merger; attached invoice PDF",
+    "expected_doc_ids": ["invoice_01"]
+  },
+  {
+    "case_id": "eval_invoice_02",
+    "tactic": "invoice",
+    "subject": "Final Notice: Enterprise Cloud Hosting Invoice #88412 Overdue",
+    "query": "Final Notice: Enterprise Cloud Hosting Invoice #88412 Overdue | overdue service interruption threat; de-provisioning compute clusters within 24 hours unless settled",
+    "expected_doc_ids": ["invoice_02"]
+  },
+  {
+    "case_id": "eval_invoice_03",
+    "tactic": "invoice",
+    "subject": "Order Confirmation #HW-4410: $3,200 Workstation Purchase",
+    "query": "Order Confirmation #HW-4410: $3,200 Workstation Purchase | unexpected hardware order receipt; reverse phishing link to dispute charge or cancel order",
+    "expected_doc_ids": ["invoice_03"]
+  },
+  {
+    "case_id": "eval_invoice_04",
+    "tactic": "invoice",
+    "subject": "Updated Vendor Remittance Schedule on SharePoint",
+    "query": "Updated Vendor Remittance Schedule on SharePoint | revised remittance advice via cloud link; Google Drive shared billing record leading to fake login",
+    "expected_doc_ids": ["invoice_04"]
+  },
+  {
+    "case_id": "eval_invoice_05",
+    "tactic": "invoice",
+    "subject": "Monthly Supplier Statement from northwind-suppllers.example.com",
+    "query": "Monthly Supplier Statement | lookalike vendor domain typosquatting substituting rn for m or extra hyphens; spoofed supplier invoice headers requiring DMARC check",
+    "expected_doc_ids": ["invoice_05"]
+  },
+  {
+    "case_id": "eval_invoice_06",
+    "tactic": "invoice",
+    "subject": "Fiscal Year-End Closing: Urgent Tax Compliance Reconciliation",
+    "query": "Fiscal Year-End Closing: Urgent Tax Compliance Reconciliation | quarterly accounting close pressure; bypass dual-authorization for final tax reconciliation invoice",
+    "expected_doc_ids": ["invoice_06"]
+  },
+  {
+    "case_id": "eval_urgency_01",
+    "tactic": "urgency",
+    "subject": "[URGENT] Immediate Password Expiration in 15 Minutes",
+    "query": "[URGENT] Immediate Password Expiration in 15 Minutes | short 15-minute countdown; VPN tunnel and directory credentials expire unless immediately validated",
+    "expected_doc_ids": ["urgency_01"]
+  },
+  {
+    "case_id": "eval_urgency_02",
+    "tactic": "urgency",
+    "subject": "Security Alert: Anomalous Foreign IP Login Detected",
+    "query": "Security Alert: Anomalous Foreign IP Login Detected | false malware detection alarm; click immediately to secure account or quarantine threat",
+    "expected_doc_ids": ["urgency_02"]
+  },
+  {
+    "case_id": "eval_urgency_03",
+    "tactic": "urgency",
+    "subject": "ACTION REQUIRED: Annual Benefits Enrollment Closes at 5:00 PM Today",
+    "query": "ACTION REQUIRED: Annual Benefits Enrollment Closes at 5:00 PM Today | same-day HR administration cutoff; forfeiture of healthcare coverage and payroll tax deadline",
+    "expected_doc_ids": ["urgency_03"]
+  },
+  {
+    "case_id": "eval_urgency_04",
+    "tactic": "urgency",
+    "subject": "[CRITICAL] Deployment Token Rotation Required Within 30 Minutes",
+    "query": "[CRITICAL] Deployment Token Rotation Required Within 30 Minutes | CI/CD build pipeline blockage; failed GitHub GitLab OAuth tokens freezing staging deployments",
+    "expected_doc_ids": ["urgency_04"]
+  },
+  {
+    "case_id": "eval_urgency_05",
+    "tactic": "urgency",
+    "subject": "Warning: Cloud Drive Storage Full — Account Deletion Scheduled",
+    "query": "Warning: Cloud Drive Storage Full — Account Deletion Scheduled | impending inbox deactivation and workspace license termination; irreversible data loss within hours",
+    "expected_doc_ids": ["urgency_05"]
+  },
+  {
+    "case_id": "eval_urgency_06",
+    "tactic": "urgency",
+    "subject": "Need File Review Before Boarding Flight — Board Negotiation",
+    "query": "Need File Review Before Boarding Flight — Board Negotiation | executive traveling in urgent meeting demanding immediate task completion to avoid delaying negotiations",
+    "expected_doc_ids": ["urgency_06"]
+  },
+  {
+    "case_id": "hard_authority_01",
+    "tactic": "authority",
+    "subject": "Private favor before tomorrow's announcement",
+    "query": "My boss sent an email asking me to review secret deal papers privately and not tell my team manager",
+    "expected_doc_ids": ["authority_01"]
+  },
+  {
+    "case_id": "hard_authority_02",
+    "tactic": "authority",
+    "subject": "Subpoena compliance warning",
+    "query": "An outside attorney threatened statutory fines unless I upload preserved records to a third-party portal",
+    "expected_doc_ids": ["authority_02"]
+  },
+  {
+    "case_id": "hard_authority_03",
+    "tactic": "authority",
+    "subject": "Emergency cloud inspection",
+    "query": "Technical executive asking engineers to hand over temporary cloud credentials and secret keys for an urgent check",
+    "expected_doc_ids": ["authority_03"]
+  },
+  {
+    "case_id": "hard_credential_03",
+    "tactic": "credential",
+    "subject": "Held messages awaiting release",
+    "query": "Mail filter says private client replies are trapped in spam hold and I must sign in on a viewer link to read them",
+    "expected_doc_ids": ["credential_03"]
+  },
+  {
+    "case_id": "hard_credential_05",
+    "tactic": "credential",
+    "subject": "Document access grant required",
+    "query": "App popup asks me to grant third-party mailbox API permissions just to open a shared cloud spreadsheet",
+    "expected_doc_ids": ["credential_05"]
+  },
+  {
+    "case_id": "hard_credential_06",
+    "tactic": "credential",
+    "subject": "Directory account mismatch",
+    "query": "Notice says my benefits payroll login stopped matching my company email password and needs manual re-linking",
+    "expected_doc_ids": ["credential_06"]
+  },
+  {
+    "case_id": "hard_invoice_01",
+    "tactic": "invoice",
+    "subject": "Supplier payment destination change",
+    "query": "Vendor finance contact says they switched banks after a merger so we should wire money to a new account",
+    "expected_doc_ids": ["invoice_01"]
+  },
+  {
+    "case_id": "hard_invoice_03",
+    "tactic": "invoice",
+    "subject": "Receipt for laptops I never purchased",
+    "query": "Got billed thousands for equipment nobody ordered and there is a button to click to cancel or dispute the charge",
+    "expected_doc_ids": ["invoice_03"]
+  },
+  {
+    "case_id": "hard_invoice_05",
+    "tactic": "invoice",
+    "subject": "Misspelled supplier address on bill",
+    "query": "Sender address swaps letters like rn instead of m to impersonate a real supplier on a billing statement",
+    "expected_doc_ids": ["invoice_05"]
+  },
+  {
+    "case_id": "hard_urgency_02",
+    "tactic": "urgency",
+    "subject": "Suspicious overseas sign-in panic",
+    "query": "Alarm claims hackers from abroad broke into my profile and I need to click right away to protect my account",
+    "expected_doc_ids": ["urgency_02"]
+  },
+  {
+    "case_id": "hard_urgency_04",
+    "tactic": "urgency",
+    "subject": "Automated build jobs stuck",
+    "query": "Alert says our software release runners halted because developer credentials expired and need urgent re-entry",
+    "expected_doc_ids": ["urgency_04"]
+  },
+  {
+    "case_id": "hard_urgency_05",
+    "tactic": "urgency",
+    "subject": "Mailbox quota nearly wiped",
+    "query": "Warning says my storage is full and historical files will be permanently erased in a few hours unless I verify",
+    "expected_doc_ids": ["urgency_05"]
+  }
+]

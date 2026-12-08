@@ -8,39 +8,55 @@ Safeguard is a simulation-only security-awareness trainer. A FastAPI service sto
 ```powershell
 Copy-Item .env.example .env
 # Set JWT_SECRET and COMPANY_NAME. GROQ_API_KEY is optional.
-
-## First-time local setup
-
-Before starting the server after cloning, generate the local classifier and RAG index:
-
-```bash
-python scripts/train_classifier.py
-python scripts/ingest_rag.py
-```
-
-The classifier artifact, Chroma vector store, and SQLite database are generated locally and intentionally excluded from Git.
-## Safeguard Architecture Diagram
-
-<img width="5473" height="5845" alt="diagram (1)" src="https://github.com/user-attachments/assets/6f2f2962-c51a-4c62-9a28-9c655b797085" />
-## Repository layout
-
-```text
-backend/app/       FastAPI routes, authentication, database, classifier, and domain logic
-frontend/           React/Vite client
-rag/indicators/    Markdown phishing-indicator knowledge base
-rag/retriever.py   ChromaDB and sentence-transformers retrieval service
-llm/service.py     Groq/fallback scenario and feedback generation
-llm/prompts/       LLM system prompts
-scripts/           Training, ingestion, reset, and evaluation utilities
-tests/             Backend tests
-```
 pip install -r requirements.txt
+pip install -r requirements-rag.txt
 python scripts/reset_db.py
 cd frontend; npm install; npm run build; cd ..
 uvicorn backend.app.main:app --reload --port 8000
 ```
 
 The React build is served at `/` after `frontend/npm run build`. Without a Groq key, scenarios use the safe fallback templates and are labelled in the employee UI.
+
+## First-time local setup
+
+Before starting the server after cloning, generate the local classifier and RAG index. `chromadb` and `sentence-transformers` are kept in `requirements-rag.txt` so free-tier cloud deployments stay lightweight and automatically fall back to the built-in BM25 retriever when omitted:
+
+```bash
+pip install -r requirements-rag.txt
+python scripts/train_classifier.py
+python scripts/ingest_rag.py --rebuild
+```
+
+The classifier artifact, Chroma vector store, and SQLite database are generated locally and intentionally excluded from Git.
+
+### RAG Architecture & Evaluation
+
+- **Chunking:** Structure-aware markdown and sentence-boundary chunking (`max_chars=450`, `overlap=80`) over the 24 curated indicator docs in `rag/indicators/`, preserving YAML frontmatter metadata (`doc_id`, `tactic`, `title`, `source`, `technique`).
+- **Hybrid Retrieval:** Combines ChromaDB dense semantic similarity (`all-MiniLM-L6-v2`) with in-memory Okapi BM25 lexical scoring via Reciprocal Rank Fusion (RRF), filtered by `tactic` and deduplicated to parent documents.
+- **Contextual Grounding & Evaluation:** Post-round feedback queries the retriever with the scenario's subject, warning indicators, and body snippet. Benchmark retrieval metrics (`Hit Rate@1`, `Hit Rate@3`, `MRR@3`, `Precision@3`) and groundedness checks with:
+
+```bash
+python scripts/eval_rag.py
+python -m pytest -v
+```
+
+## Safeguard Architecture Diagram
+
+<img width="5473" height="5845" alt="diagram (1)" src="https://github.com/user-attachments/assets/6f2f2962-1f62-4c62-9a28-9c655b797085" />
+
+## Repository layout
+
+```text
+backend/app/          FastAPI routes, authentication, database, classifier, and domain logic
+frontend/             React/Vite client
+rag/indicators/       Markdown phishing-indicator knowledge base
+rag/eval_dataset.json Labeled phishing scenario evaluation set
+rag/retriever.py      Hybrid ChromaDB + BM25 RRF retrieval service
+llm/service.py        Groq/fallback scenario and RAG-grounded feedback generation
+llm/prompts/          LLM system prompts
+scripts/              Training, RAG ingestion, evaluation, and reset utilities
+tests/                Backend and RAG unit/integration tests
+```
 
 ## Deploy (Vercel + Render)
 

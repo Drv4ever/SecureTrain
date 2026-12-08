@@ -458,11 +458,22 @@ def api_complete_human_round(
         except Exception:
             _retriever = None
         fb_text, fb_indicators = generate_feedback(
-            round_rec.tactic_selected, resp, round_rec.scenario.indicators, retriever=_retriever
+            round_rec.tactic_selected,
+            resp,
+            round_rec.scenario.indicators,
+            retriever=_retriever,
+            scenario_subject=round_rec.scenario.subject,
+            scenario_body=round_rec.scenario.body,
         )
         round_rec.feedback_text = fb_text
         round_rec.feedback_indicators = [
-            {"title": d.get("title"), "source": d.get("source"), "snippet": d.get("snippet", d.get("text", ""))[:200]}
+            {
+                "id": d.get("id"),
+                "title": d.get("title"),
+                "source": d.get("source"),
+                "score": d.get("score"),
+                "snippet": d.get("snippet", d.get("text", ""))[:200],
+            }
             for d in (fb_indicators or [])
         ]
     round_rec.bandit_state_after = sampler.get_state()

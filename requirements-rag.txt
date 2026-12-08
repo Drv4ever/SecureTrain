@@ -1,0 +1,4 @@
+# Optional full local RAG stack (kept separate from requirements.txt so
+# lightweight cloud deployments can rely on the built-in BM25 fallback).
+chromadb>=1.0.0
+sentence-transformers>=3.0.0

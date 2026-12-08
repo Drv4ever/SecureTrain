@@ -1,0 +1,300 @@
+{
+  "vector_store_active": true,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "chunk_max_chars": 450,
+  "chunk_overlap": 80,
+  "indexed_chunks": 47,
+  "indexed_documents": 24,
+  "retrieval": {
+    "uncontextualized_baseline": {
+      "queries": 36,
+      "k": 3,
+      "hit_rate_at_1": 0.1944,
+      "hit_rate_at_3": 0.5,
+      "mrr_at_3": 0.3194,
+      "precision_at_3": 0.1667,
+      "tactic_consistency": 1.0,
+      "misses": [
+        {
+          "case_id": "eval_authority_01",
+          "expected": [
+            "authority_01"
+          ],
+          "got": [
+            "authority_03",
+            "authority_04",
+            "authority_05"
+          ]
+        },
+        {
+          "case_id": "eval_authority_02",
+          "expected": [
+            "authority_02"
+          ],
+          "got": [
+            "authority_03",
+            "authority_04",
+            "authority_05"
+          ]
+        },
+        {
+          "case_id": "eval_authority_06",
+          "expected": [
+            "authority_06"
+          ],
+          "got": [
+            "authority_03",
+            "authority_04",
+            "authority_05"
+          ]
+        },
+        {
+          "case_id": "eval_credential_02",
+          "expected": [
+            "credential_02"
+          ],
+          "got": [
+            "credential_01",
+            "credential_06",
+            "credential_03"
+          ]
+        },
+        {
+          "case_id": "eval_credential_04",
+          "expected": [
+            "credential_04"
+          ],
+          "got": [
+            "credential_01",
+            "credential_06",
+            "credential_03"
+          ]
+        },
+        {
+          "case_id": "eval_credential_05",
+          "expected": [
+            "credential_05"
+          ],
+          "got": [
+            "credential_01",
+            "credential_06",
+            "credential_03"
+          ]
+        },
+        {
+          "case_id": "eval_invoice_01",
+          "expected": [
+            "invoice_01"
+          ],
+          "got": [
+            "invoice_03",
+            "invoice_04",
+            "invoice_05"
+          ]
+        },
+        {
+          "case_id": "eval_invoice_02",
+          "expected": [
+            "invoice_02"
+          ],
+          "got": [
+            "invoice_03",
+            "invoice_04",
+            "invoice_05"
+          ]
+        },
+        {
+          "case_id": "eval_invoice_06",
+          "expected": [
+            "invoice_06"
+          ],
+          "got": [
+            "invoice_03",
+            "invoice_04",
+            "invoice_05"
+          ]
+        },
+        {
+          "case_id": "eval_urgency_04",
+          "expected": [
+            "urgency_04"
+          ],
+          "got": [
+            "urgency_02",
+            "urgency_03",
+            "urgency_01"
+          ]
+        },
+        {
+          "case_id": "eval_urgency_05",
+          "expected": [
+            "urgency_05"
+          ],
+          "got": [
+            "urgency_02",
+            "urgency_03",
+            "urgency_01"
+          ]
+        },
+        {
+          "case_id": "eval_urgency_06",
+          "expected": [
+            "urgency_06"
+          ],
+          "got": [
+            "urgency_02",
+            "urgency_03",
+            "urgency_01"
+          ]
+        },
+        {
+          "case_id": "hard_authority_01",
+          "expected": [
+            "authority_01"
+          ],
+          "got": [
+            "authority_03",
+            "authority_04",
+            "authority_05"
+          ]
+        },
+        {
+          "case_id": "hard_authority_02",
+          "expected": [
+            "authority_02"
+          ],
+          "got": [
+            "authority_03",
+            "authority_04",
+            "authority_05"
+          ]
+        },
+        {
+          "case_id": "hard_credential_05",
+          "expected": [
+            "credential_05"
+          ],
+          "got": [
+            "credential_01",
+            "credential_06",
+            "credential_03"
+          ]
+        },
+        {
+          "case_id": "hard_invoice_01",
+          "expected": [
+            "invoice_01"
+          ],
+          "got": [
+            "invoice_03",
+            "invoice_04",
+            "invoice_05"
+          ]
+        },
+        {
+          "case_id": "hard_urgency_04",
+          "expected": [
+            "urgency_04"
+          ],
+          "got": [
+            "urgency_02",
+            "urgency_03",
+            "urgency_01"
+          ]
+        },
+        {
+          "case_id": "hard_urgency_05",
+          "expected": [
+            "urgency_05"
+          ],
+          "got": [
+            "urgency_02",
+            "urgency_03",
+            "urgency_01"
+          ]
+        }
+      ]
+    },
+    "bm25_only": {
+      "queries": 36,
+      "k": 3,
+      "hit_rate_at_1": 0.8889,
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 0.9444,
+      "precision_at_3": 0.3333,
+      "tactic_consistency": 1.0,
+      "misses": []
+    },
+    "dense_semantic": {
+      "queries": 36,
+      "k": 3,
+      "hit_rate_at_1": 1.0,
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "tactic_consistency": 1.0,
+      "misses": []
+    },
+    "hybrid_rrf": {
+      "queries": 36,
+      "k": 3,
+      "hit_rate_at_1": 1.0,
+      "hit_rate_at_3": 1.0,
+      "mrr_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "tactic_consistency": 1.0,
+      "misses": []
+    }
+  },
+  "feedback_groundedness": {
+    "samples_checked": 4,
+    "samples_passed": 4,
+    "pass_rate": 1.0,
+    "details": [
+      {
+        "case_id": "eval_authority_01",
+        "action": "report",
+        "top_retrieved_id": "authority_01",
+        "expected_id": "authority_01",
+        "has_context": true,
+        "tactic_aligned": true,
+        "grounded_overlap": true,
+        "no_ungrounded_urls": true,
+        "passed": true
+      },
+      {
+        "case_id": "eval_credential_01",
+        "action": "click",
+        "top_retrieved_id": "credential_01",
+        "expected_id": "credential_01",
+        "has_context": true,
+        "tactic_aligned": true,
+        "grounded_overlap": true,
+        "no_ungrounded_urls": true,
+        "passed": true
+      },
+      {
+        "case_id": "eval_invoice_01",
+        "action": "report",
+        "top_retrieved_id": "invoice_01",
+        "expected_id": "invoice_01",
+        "has_context": true,
+        "tactic_aligned": true,
+        "grounded_overlap": true,
+        "no_ungrounded_urls": true,
+        "passed": true
+      },
+      {
+        "case_id": "eval_urgency_01",
+        "action": "click",
+        "top_retrieved_id": "urgency_01",
+        "expected_id": "urgency_01",
+        "has_context": true,
+        "tactic_aligned": true,
+        "grounded_overlap": true,
+        "no_ungrounded_urls": true,
+        "passed": true
+      }
+    ]
+  }
+}
