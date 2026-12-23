@@ -1,6 +1,43 @@
+<div align="center">
+
 # SecureTrain (Safeguard)
 
+**Adaptive security-awareness trainer combining Thompson Sampling, a local classifier, and Hybrid RAG (ChromaDB + BM25 RRF).**
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-secure--train.vercel.app-111827?style=flat-square&logo=vercel&logoColor=white)](https://secure-train.vercel.app)
+[![RAG Eval](https://img.shields.io/badge/Hybrid_RRF_Hit%401-1.00_(36_queries)-16A34A?style=flat-square)](results/rag_eval_summary.json)
+
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Render-4169E1?style=flat-square&logo=postgresql&logoColor=white)
+![React](https://img.shields.io/badge/React-Vite-61DAFB?style=flat-square&logo=react&logoColor=black)
+![ChromaDB](https://img.shields.io/badge/RAG-ChromaDB_%2B_BM25_RRF-7C3AED?style=flat-square)
+
+</div>
+
+---
+
 **SecureTrain** (branded as *Safeguard* in the UI) is a simulation-only security-awareness trainer. A FastAPI service stores assignments and round history, Thompson Sampling selects the next tactic, an optional Groq integration generates scenarios, and a React/Vite dashboard supports admin and employee workflows.
+
+### Highlights
+
+* **Adaptive Tactic Selection:** Multi-armed bandit (**Thompson Sampling**) picks the next phishing tactic per employee based on round history, benchmarkable against random selection.
+* **Hybrid RAG with Graceful Fallback:** Fuses **ChromaDB** (`all-MiniLM-L6-v2`) dense similarity with in-memory **Okapi BM25** via **Reciprocal Rank Fusion (RRF)** — automatically falling back to lightweight BM25-only retrieval on free-tier cloud deploys.
+* **Safe Scenario Generation:** Optional Groq LLM integration with deterministic fallback templates clearly labeled in the employee UI.
+* **End-to-End Workflows:** JWT auth for admin & employee roles, configurable multi-round assignments, CSV/PDF report exports, and automated `pytest` + RAG evaluation suites.
+
+### RAG Evaluation Snapshot
+
+Measured over the curated **24-document / 47-chunk** phishing-indicator corpus and **36 evaluation queries** (`results/rag_eval_summary.json`):
+
+| Retriever | Hit Rate@1 | Hit Rate@3 | MRR@3 | Precision@3 | Tactic Consistency |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Uncontextualized baseline | `0.1944` | `0.5000` | `0.3194` | `0.1667` | `1.00` |
+| BM25-only fallback | `0.8889` | `1.0000` | `0.9444` | `0.3333` | `1.00` |
+| Dense semantic (`all-MiniLM-L6-v2`) | `1.0000` | `1.0000` | `1.0000` | `0.3333` | `1.00` |
+| **Hybrid RRF (ChromaDB + BM25)** | **`1.0000`** | **`1.0000`** | **`1.0000`** | **`0.3333`** | **`1.00`** |
+
+*Feedback groundedness check: **4 / 4 passed (100%)** — tactic-aligned, grounded overlap, and zero ungrounded URLs. Note: results reflect the small curated evaluation set (`rag/eval_dataset.json`).*
 
 
 ## Run locally
