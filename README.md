@@ -1,6 +1,6 @@
-# Safeguard
+# SecureTrain (Safeguard)
 
-Safeguard is a simulation-only security-awareness trainer. A FastAPI service stores assignments and round history, Thompson Sampling selects the next tactic, an optional Groq integration generates scenarios, and a React/Vite dashboard supports admin and employee workflows.
+**SecureTrain** (branded as *Safeguard* in the UI) is a simulation-only security-awareness trainer. A FastAPI service stores assignments and round history, Thompson Sampling selects the next tactic, an optional Groq integration generates scenarios, and a React/Vite dashboard supports admin and employee workflows.
 
 
 ## Run locally
@@ -40,7 +40,7 @@ python scripts/eval_rag.py
 python -m pytest -v
 ```
 
-## Safeguard Architecture Diagram
+## Architecture Diagram
 
 <img width="5473" height="5845" alt="diagram (1)" src="https://github.com/user-attachments/assets/6f2f2962-1f62-4c62-9a28-9c655b797085" />
 
@@ -84,6 +84,6 @@ The reset script creates `admin@demo.securetrain.test` / `AdminDemo123!` and emp
 - `/admin/reports/export?format=csv|pdf` — organization or employee export.
 - `/admin/analytics/sampling?rounds=&repetitions=&seed=` — configurable Thompson/random benchmark.
 
-Set `JWT_SECRET`, `COMPANY_NAME`, and `DATABASE_URL` through environment configuration in production. Never commit `.env` or real API keys. If the previously exposed Groq key was valid, revoke it in the Groq dashboard and scrub it from any public git history.
+Set `JWT_SECRET`, `COMPANY_NAME`, and `DATABASE_URL` through environment configuration in production. Never commit `.env` or real API keys.
 
 Notifications are intentionally future scope for this v1. The legacy `notification_seen` column remains for backward-compatible migrations but is not presented as an active product capability.

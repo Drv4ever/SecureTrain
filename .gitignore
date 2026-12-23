@@ -9,6 +9,7 @@ ai-service/models/
 
 # Node
 node_modules/
+.pnpm-store/
 dist/
 build/
 coverage/
